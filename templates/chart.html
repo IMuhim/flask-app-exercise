@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flask, Plotly & Matplotlib</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>{{ title }}</h1>
+
+    <section id='forms'>
+        <form action='/bar-chart' method='post'>
+            <label>Type of Activity (comma-separated):</label>
+            <input type='text' name='activity' placeholder='Cycling, Running, Swimming'><br>
+            <label>Calories Burnt (comma-separated):</label>
+            <input type='text' name='calories' placeholder='200, 300, 350'><br>
+            <button type='submit'>Generate Bar Chart</button>
+        </form>
+        
+        <form action='/pie-chart' method='post'>
+            <label>Categories (comma-separated):</label>
+            <input type='text' name='categories' placeholder='Rent, Transport, Food'><br>
+            <label>Expenses (comma-separated):</label>
+            <input type='text' name='expense' placeholder='2000, 200, 150'><br>
+            <button type='submit'>Generate Pie Chart</button>
+        </form>
+    </section>
+
+    <hr>
+
+    <section id='plots'>
+        {% if plotly_chart %}
+        <div>
+            {{ plotly_chart | safe }}
+        </div>
+        {% endif %}
+        
+        {% if matplotlib_chart %}
+        <div>
+            {{ matplotlib_chart | safe }}
+        </div>
+        {% endif %}
+    </section>
+</body>
+</html>
